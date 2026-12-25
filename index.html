@@ -58,6 +58,12 @@ dialog .close{background:#EDE1D2;color:#583C2A}
 .chips button{background:#FDFAF3;border-color:#E0D5C5}
 .chips button.on{background:#755239}
 button,.cta{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+.nums{display:flex;gap:6px;margin-top:8px}
+.nums div{flex:1;background:#EDE1D2;border-radius:14px;text-align:center;padding:6px 2px;line-height:1.35}
+.nums small{display:block;font-size:11px;color:#776353}
+.nums b{display:block;font-size:20px;color:#755239;white-space:nowrap}
+.tile:not(:only-child) .nums b{font-size:15px}
+.tile:not(:only-child) .nums small{font-size:9px}
 </style>
 </head>
 <body>
@@ -74,15 +80,16 @@ button,.cta{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif
 const grid=document.querySelector(".grid"),chips=document.querySelector(".chips"),dlg=document.querySelector("dialog");
 const photos=p=>`<div class="photos"><div class="ph"><img src="${p.before}" alt="講座前"><b>BEFORE</b></div><div class="ph"><img src="${p.after}" alt="講座後"><b>AFTER</b></div></div>`;
 const who=p=>[p.age,p.job].filter(Boolean).join("・");
+const nums=p=>p.results?.length?`<div class="nums">${p.results.map(r=>`<div><small>${r.label}</small><b>${r.value}</b><small>${r.range}</small></div>`).join("")}</div>`:"";
 const part=(t,v,c="")=>v?`<h2>${t}</h2><p class="${c}">${v}</p>`:"";
 function draw(f){
-  grid.innerHTML=PEOPLE.map((p,i)=>f!=="すべて"&&p.age!==f&&!p.tags.includes(f)?"":`<button class="tile" data-i="${i}">${photos(p)}<strong>${who(p)}</strong><span>${p.short}</span><em>お話を読む ›</em></button>`).join("");
+  grid.innerHTML=PEOPLE.map((p,i)=>f!=="すべて"&&p.age!==f&&!p.tags.includes(f)?"":`<button class="tile" data-i="${i}">${photos(p)}${nums(p)}<strong>${who(p)}</strong><span>${p.short}</span><em>お話を読む ›</em></button>`).join("");
   chips.innerHTML=PEOPLE.length<4?"":["すべて",...new Set(PEOPLE.flatMap(p=>[p.age,...p.tags]))].map(t=>`<button class="${t===f?"on":""}">${t}</button>`).join("");
 }
 draw("すべて");
 chips.onclick=e=>{if(e.target.tagName==="BUTTON")draw(e.target.textContent)};
 grid.onclick=e=>{const t=e.target.closest(".tile");if(!t)return;const p=PEOPLE[t.dataset.i];
-  dlg.innerHTML=`<button class="close">閉じる ✕</button>${photos(p)}<p class="who">${who(p)}</p>${part("講座に入る前のお悩み",p.worry)}${part("受けてみて良かったこと",p.change)}${part("迷っている人へ",p.recommend,"rec")}`;
+  dlg.innerHTML=`<button class="close">閉じる ✕</button>${photos(p)}<p class="who">${who(p)}</p>${nums(p)}${part("講座に入る前のお悩み",p.worry)}${part("受けてみて良かったこと",p.change)}${part("迷っている人へ",p.recommend,"rec")}`;
   dlg.showModal();dlg.scrollTop=0};
 dlg.onclick=e=>{if(e.target===dlg||e.target.className==="close")dlg.close()};
 </script>
