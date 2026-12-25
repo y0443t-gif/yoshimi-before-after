@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>受講生さんのビフォーアフター｜よしみ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#FFF7F5;font:15px/1.8 -apple-system,"Hiragino Kaku Gothic ProN",sans-serif;color:#2b2b2b}
+body{background:#F6EEE6;font:500 15px/1.8 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;color:#4A3426}
 .page{max-width:430px;margin:0 auto;padding-bottom:100px}
 .hero{text-align:center;padding:30px 18px 20px}
-.hero h1{font-size:23px;line-height:1.55;color:#B4475D}
+.hero h1{font-size:23px;line-height:1.55;color:#583C2A}
 .hero p{font-size:13px;margin-top:8px}
 .chips{display:flex;gap:8px;padding:0 14px 14px;overflow-x:auto}
-.chips button{flex:none;border:1px solid #D9667B;background:#fff;color:#B4475D;border-radius:30px;padding:8px 14px;font-family:inherit;font-size:12px;font-weight:700}
-.chips button.on{background:#D9667B;color:#fff}
+.chips button{flex:none;border:1px solid #755239;background:#fff;color:#583C2A;border-radius:30px;padding:8px 14px;font-family:inherit;font-size:12px;font-weight:700}
+.chips button.on{background:#755239;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
 .tile{background:#fff;border:0;border-radius:14px;padding:7px;text-align:left;font-family:inherit;color:inherit;box-shadow:0 4px 14px #0000000f}
 .tile:only-child{grid-column:1/-1;padding:10px}
@@ -22,24 +24,45 @@ body{background:#FFF7F5;font:15px/1.8 -apple-system,"Hiragino Kaku Gothic ProN",
 .ph{position:relative;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#eee}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .ph b{position:absolute;right:4px;bottom:4px;font-size:9px;letter-spacing:.06em;padding:0 6px;border-radius:20px;background:#000a;color:#fff}
-.ph+.ph b{background:#D9667B}
+.ph+.ph b{background:#755239}
 .tile strong{display:block;font-size:13px;margin-top:6px}
 .tile span{display:block;font-size:11px;color:#666;line-height:1.5}
-.tile em{display:block;font-style:normal;font-size:12px;color:#B4475D;font-weight:700;margin-top:4px}
-dialog{border:0;border-radius:20px 20px 0 0;width:min(430px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;padding:14px 16px 30px;color:#2b2b2b}
+.tile em{display:block;font-style:normal;font-size:12px;color:#583C2A;font-weight:700;margin-top:4px}
+dialog{border:0;border-radius:20px 20px 0 0;width:min(430px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;padding:14px 16px 30px;color:#4A3426}
 dialog::backdrop{background:#0008}
-dialog h2{font-size:13px;color:#B4475D;margin:18px 0 4px}
+dialog h2{font-size:13px;color:#583C2A;margin:18px 0 4px}
 dialog p{white-space:pre-line}
 dialog .who{font-weight:700;margin-top:10px}
-dialog .rec{border:2px solid #D9667B;border-radius:12px;padding:10px 12px;background:#FFF7F5}
+dialog .rec{border:2px solid #755239;border-radius:12px;padding:10px 12px;background:#F6EEE6}
 dialog .close{display:block;margin:0 0 10px auto;border:0;background:#eee;border-radius:30px;padding:8px 16px;font-family:inherit}
 .note{font-size:11px;color:#777;padding:18px;text-align:center}
-.cta{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,92%);padding:14px;border-radius:40px;background:#06C755;color:#fff;font-weight:700;text-align:center;text-decoration:none;box-shadow:0 6px 18px #0004}
+.cta{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,92%);padding:14px;border-radius:40px;background:#755239;color:#fff;font-weight:700;text-align:center;text-decoration:none;box-shadow:0 6px 18px #0004}
+/* 茶系の装飾 */
+.hero{padding-top:28px}
+.icon{width:56px;height:56px;border-radius:50%;background:#755239;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.hero p{color:#776353}
+.hero::after{content:"";display:block;width:40px;height:6px;border-radius:6px;background:#E0BAA9;margin:14px auto 0}
+.tile{background:#FDFAF3;border:1px solid #E0D5C5;border-radius:22px;box-shadow:0 6px 18px #583C2A12}
+.tile .ph{border-radius:14px}
+.tile span,.note{color:#776353}
+.tile strong{font-size:15px;margin-top:10px}
+.tile em{display:inline-block;background:#EDE1D2;border-radius:30px;padding:4px 14px;margin-top:8px}
+.ph b{background:#FDFAF3;color:#583C2A}
+.ph+.ph b{background:#755239;color:#fff}
+dialog{background:#FDFAF3;border-radius:28px 28px 0 0}
+dialog::backdrop{background:#3A281D99}
+dialog h2{display:inline-block;background:#EDE1D2;border-radius:30px;padding:2px 14px;margin-bottom:8px}
+dialog .rec{border:0;background:#F3E0D6;border-radius:18px;padding:14px 16px}
+dialog .close{background:#EDE1D2;color:#583C2A}
+.cta{color:#FDFAF3;box-shadow:0 8px 20px #583C2A40}
+.chips button{background:#FDFAF3;border-color:#E0D5C5}
+.chips button.on{background:#755239}
+button,.cta{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 </style>
 </head>
 <body>
 <div class="page">
-<header class="hero"><h1>あなたに近い人を<br>見つけてください</h1><p>写真をタップすると、お話が読めます</p></header>
+<header class="hero"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FDFAF3" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.8-8-10.6C4 6.6 6 5 8.2 5c1.6 0 3 .9 3.8 2.3C12.800 5.900 14.200 5 15.8 5 18 5 20 6.600 20 9.400 20 15.200 12 20 12 20z"/></svg></div><h1>あなたに近い人を<br>見つけてください</h1><p>写真をタップすると、お話が読めます</p></header>
 <div class="chips"></div>
 <main class="grid"></main>
 <p class="note">※個人の感想です。結果には個人差があります。</p>
