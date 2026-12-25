@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>受講生さんのビフォーアフター｜よしみ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#FFF7F5;font:15px/1.8 -apple-system,"Hiragino Kaku Gothic ProN",sans-serif;color:#2b2b2b}
+.page{max-width:430px;margin:0 auto;padding-bottom:100px}
+.hero{text-align:center;padding:30px 18px 20px}
+.hero h1{font-size:23px;line-height:1.55;color:#B4475D}
+.hero p{font-size:13px;margin-top:8px}
+.chips{display:flex;gap:8px;padding:0 14px 14px;overflow-x:auto}
+.chips button{flex:none;border:1px solid #D9667B;background:#fff;color:#B4475D;border-radius:30px;padding:8px 14px;font-family:inherit;font-size:12px;font-weight:700}
+.chips button.on{background:#D9667B;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.tile{background:#fff;border:0;border-radius:14px;padding:7px;text-align:left;font-family:inherit;color:inherit;box-shadow:0 4px 14px #0000000f}
+.tile:only-child{grid-column:1/-1;padding:10px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.ph{position:relative;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#eee}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ph b{position:absolute;right:4px;bottom:4px;font-size:9px;letter-spacing:.06em;padding:0 6px;border-radius:20px;background:#000a;color:#fff}
+.ph+.ph b{background:#D9667B}
+.tile strong{display:block;font-size:13px;margin-top:6px}
+.tile span{display:block;font-size:11px;color:#666;line-height:1.5}
+.tile em{display:block;font-style:normal;font-size:12px;color:#B4475D;font-weight:700;margin-top:4px}
+dialog{border:0;border-radius:20px 20px 0 0;width:min(430px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;padding:14px 16px 30px;color:#2b2b2b}
+dialog::backdrop{background:#0008}
+dialog h2{font-size:13px;color:#B4475D;margin:18px 0 4px}
+dialog p{white-space:pre-line}
+dialog .who{font-weight:700;margin-top:10px}
+dialog .rec{border:2px solid #D9667B;border-radius:12px;padding:10px 12px;background:#FFF7F5}
+dialog .close{display:block;margin:0 0 10px auto;border:0;background:#eee;border-radius:30px;padding:8px 16px;font-family:inherit}
+.note{font-size:11px;color:#777;padding:18px;text-align:center}
+.cta{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,92%);padding:14px;border-radius:40px;background:#06C755;color:#fff;font-weight:700;text-align:center;text-decoration:none;box-shadow:0 6px 18px #0004}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero"><h1>あなたに近い人を<br>見つけてください</h1><p>写真をタップすると、お話が読めます</p></header>
+<div class="chips"></div>
+<main class="grid"></main>
+<p class="note">※個人の感想です。結果には個人差があります。</p>
+<a class="cta" href="https://lin.ee/aTG4HkN">個別相談について聞いてみる</a>
+<dialog></dialog>
+</div>
+<script src="data.js"></script>
+<script>
+const grid=document.querySelector(".grid"),chips=document.querySelector(".chips"),dlg=document.querySelector("dialog");
+const photos=p=>`<div class="photos"><div class="ph"><img src="${p.before}" alt="講座前"><b>BEFORE</b></div><div class="ph"><img src="${p.after}" alt="講座後"><b>AFTER</b></div></div>`;
+const who=p=>[p.age,p.job].filter(Boolean).join("・");
+const part=(t,v,c="")=>v?`<h2>${t}</h2><p class="${c}">${v}</p>`:"";
+function draw(f){
+  grid.innerHTML=PEOPLE.map((p,i)=>f!=="すべて"&&p.age!==f&&!p.tags.includes(f)?"":`<button class="tile" data-i="${i}">${photos(p)}<strong>${who(p)}</strong><span>${p.short}</span><em>お話を読む ›</em></button>`).join("");
+  chips.innerHTML=PEOPLE.length<4?"":["すべて",...new Set(PEOPLE.flatMap(p=>[p.age,...p.tags]))].map(t=>`<button class="${t===f?"on":""}">${t}</button>`).join("");
+}
+draw("すべて");
+chips.onclick=e=>{if(e.target.tagName==="BUTTON")draw(e.target.textContent)};
+grid.onclick=e=>{const t=e.target.closest(".tile");if(!t)return;const p=PEOPLE[t.dataset.i];
+  dlg.innerHTML=`<button class="close">閉じる ✕</button>${photos(p)}<p class="who">${who(p)}</p>${part("講座に入る前のお悩み",p.worry)}${part("受けてみて良かったこと",p.change)}${part("迷っている人へ",p.recommend,"rec")}`;
+  dlg.showModal();dlg.scrollTop=0};
+dlg.onclick=e=>{if(e.target===dlg||e.target.className==="close")dlg.close()};
+</script>
+</body>
+</html>
